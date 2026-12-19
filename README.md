@@ -20,8 +20,63 @@ and let a language model answer messages by calling those tools. Risky tools wai
 
 ---
 
+## See it in action
+
+<p align="center">
+  <img src="docs/assets/hero.png" alt="Switchyard hero" width="100%">
+</p>
+
+### Demo video
+
+<p align="center">
+  <a href="docs/assets/demo.mp4"><img src="docs/assets/demo.gif" alt="Switchyard demo: bots, MCP servers, a bot's settings, tool access and its activity log" width="88%"></a>
+  <br><sub>Screen recording (17 s). Click for the full-quality MP4. Shows the bot list, the connected MCP servers, one bot's settings and tool access, and a bot's activity log.</sub>
+</p>
+
+### Animated walkthrough
+
+<p align="center">
+  <a href="docs/assets/walkthrough.mp4"><img src="docs/assets/walkthrough.gif" alt="Switchyard animated walkthrough" width="88%"></a>
+  <br><sub>Feature walkthrough. Click for the MP4.</sub>
+</p>
+
+### Screenshots
+
+<table>
+<tr><td width="50%"><a href="docs/assets/01-bots.png"><img src="docs/assets/01-bots.png" alt="Bots"></a><br><b>Bots</b><br><sub>One bot per chat platform, with message and error counts.</sub></td><td width="50%"><a href="docs/assets/02-mcp-servers.png"><img src="docs/assets/02-mcp-servers.png" alt="MCP servers"></a><br><b>MCP servers</b><br><sub>Connect any MCP server; every tool is offered to your bots.</sub></td></tr>
+<tr><td width="50%"><a href="docs/assets/03-bot-settings.png"><img src="docs/assets/03-bot-settings.png" alt="Bot settings"></a><br><b>Bot settings</b><br><sub>Model, fallback, memory, rate limit and an allow list of who can talk to it.</sub></td><td width="50%"><a href="docs/assets/04-bot-tools.png"><img src="docs/assets/04-bot-tools.png" alt="Tool access"></a><br><b>Tool access</b><br><sub>Narrow each bot to the tools it needs, per server.</sub></td></tr>
+<tr><td width="50%"><a href="docs/assets/05-bot-activity.png"><img src="docs/assets/05-bot-activity.png" alt="Activity log"></a><br><b>Activity log</b><br><sub>Every message, the tools called, the model used and the latency.</sub></td><td width="50%"><a href="docs/assets/06-bot-setup.png"><img src="docs/assets/06-bot-setup.png" alt="Platform setup"></a><br><b>Platform setup</b><br><sub>Step-by-step webhook setup for Slack, Telegram, Discord, WhatsApp, SMS or web chat.</sub></td></tr>
+</table>
+
+### How it works
+
+A message arrives from a chat platform webhook, the gateway checks who sent it, lets a model choose among your MCP tools, asks for confirmation before risky ones, and sends the reply back, logging each step.
+
+```mermaid
+sequenceDiagram
+  participant U as User on Telegram, Slack, Discord, SMS or web
+  participant G as Switchyard webhook
+  participant A as Allow list + rate limit
+  participant M as Model (with fallback)
+  participant T as MCP servers (tools)
+  U->>G: message
+  G->>A: check sender
+  A->>M: prompt + allowed tools
+  M->>T: tools/call
+  T-->>M: result
+  alt risky tool
+    M-->>U: ask for confirmation
+  end
+  M-->>G: reply
+  G-->>U: answer
+  G->>G: audit log row
+```
+
+<sub>All media above was captured from a local run against seeded dummy data (fake names, `example.com` addresses). No chat platform or model key is connected, so no messages were sent; the two MCP servers are small local mocks (6 and 4 tools) so the tool lists are real connections, and the bots and activity log were seeded with invented data.</sub>
+
 ## Table of contents
 
+- [See it in action](#see-it-in-action)
 - [Why Switchyard](#why-switchyard)
 - [What you get](#what-you-get)
 - [How it works](#how-it-works)
