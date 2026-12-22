@@ -167,6 +167,8 @@ Webhook routes acknowledge quickly and do the model work after the response (`af
 
 ## Quick start
 
+New to this? Follow the [step-by-step guide](docs/STEP_BY_STEP.md). It starts from an empty computer.
+
 **Requirements:** Node.js 20 or newer, PostgreSQL 14 or newer (16 recommended), and an API key for at least one model provider (or a local Ollama).
 
 ```bash
